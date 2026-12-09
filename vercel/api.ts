@@ -1,7 +1,7 @@
 /**
  * Vercel Function that IS the Goal4U backend on Vercel: /api/data/* and /api/news/* (and /api/streams/*, which is a 404 unless STREAMS_PAGE is on).
  * Same routers and the same abuse controls as the Netlify function (netlify/functions/api.ts) and server.ts, but exported as a plain Express app,
- * which Vercel runs as a Node function. `npm run build:vercel` bundles this file to api/index.js (that file is generated; do not edit or commit it).
+ * which Vercel runs as a Node function. `npm run build:vercel` bundles this file to api/index.js (generated: do not edit it, but DO commit it, because Vercel looks for it before the build runs; re-run the build and commit it after changing this file or anything under src/server).
  *
  * vercel.json rewrites every /api/* address to this function and Express sees the original path, so the routers need no change.
  */
