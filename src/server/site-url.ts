@@ -3,7 +3,7 @@
  *
  * NO domain is hard-coded. Resolution order:
  *   1. APP_URL (or VITE_APP_URL) when you set it,
- *   2. Netlify's URL variable (your site's primary domain, set automatically by Netlify),
+ *   2. Netlify's URL variable (your site's primary domain, set automatically by Netlify) or Vercel's VERCEL_PROJECT_PRODUCTION_URL,
  *   3. otherwise the address of the REQUEST itself — so the site works on any domain (a netlify.app address today,
  *      the domain you buy tomorrow) without changing anything.
  */
@@ -11,7 +11,7 @@ const PLACEHOLDER = /my_app_url|your-production-domain|your-domain/i;
 
 /** The configured origin, or null when none is set (or it is an unfilled template value). */
 export function configuredOrigin(env: Record<string, string | undefined> = process.env): string | null {
-  const raw = (env.APP_URL || env.VITE_APP_URL || env.URL || '').trim().replace(/\/+$/, '');
+  const raw = (env.APP_URL || env.VITE_APP_URL || env.URL || env.VERCEL_PROJECT_PRODUCTION_URL || '').trim().replace(/\/+$/, '');
   if (!raw || PLACEHOLDER.test(raw)) return null;
   try {
     const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
